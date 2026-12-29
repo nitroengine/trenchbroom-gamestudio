@@ -1,0 +1,23 @@
+// GameStudio.fgd - what can be placed in a GameStudio level
+@SolidClass = worldspawn : "The level itself"
+[
+	sun_pan(string) : "Sun: compass direction, degrees" : "0"
+	sun_tilt(string) : "Sun: height above the horizon, degrees" : "60"
+]
+@PointClass color(255 220 100) size(-8 -8 -8, 8 8 8) = gs_light : "Light"
+[
+	_color(color255) : "Colour" : "255 255 255"
+	range(integer) : "How far it reaches (quants)" : 500
+	dynamic(choices) : "Kind" : 0 = [ 0 : "Static: baked into the shadow maps" 1 : "Dynamic" ]
+]
+@PointClass color(80 220 80) size(-16 -16 -32, 16 16 32) = gs_position : "Position: where the camera starts"
+[
+	name(string) : "Name"
+	angles(string) : "Tilt, pan and roll" : "0 0 0"
+]
+@PointClass color(90 160 255) size(-8 -8 -8, 8 8 8) = gs_sound : "Sound"
+[
+	file(string) : "Sound file (.wav, .ogg)"
+	volume(integer) : "Volume" : 50
+	range(integer) : "How far it is heard (quants)" : 1000
+]
