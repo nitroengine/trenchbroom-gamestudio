@@ -1,9 +1,21 @@
 // room.c - walks around in room.wmb, the level made in TrenchBroom. W A S D or the arrow keys move, the mouse looks, I flips the mouse up and down, Esc ends.
 #include <acknex.h>
+#define PRAGMA_PATH "models"
 #include <default.c>
 
 var flip = 1;
 function flip_mouse() { flip = -flip; }
+
+// desc: Turns around on the spot.
+// skill1: Speed 3
+action turn_around()
+{
+	while (1)
+	{
+		my.pan += my.skill1 * time_step;
+		wait(1);
+	}
+}
 
 function main()
 {

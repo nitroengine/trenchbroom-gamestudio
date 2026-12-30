@@ -86,3 +86,22 @@
 "angles" "0 90 0"
 "name" "start"
 }
+// entity 3
+{
+"classname" "model_barrel"
+"origin" "112 -40 24"
+}
+// entity 4
+{
+"classname" "model_barrel"
+"origin" "-150 100 18"
+"angles" "90 35 0"
+}
+// entity 5
+{
+"classname" "model_barrel"
+"origin" "-90 40 24"
+"action" "turn_around"
+"skill1" "3"
+"angles" "0 0 0"
+}
