@@ -1,0 +1,312 @@
+// Game: GameStudio
+// Format: Quake2 (Valve)
+// entity 0
+{
+"classname" "worldspawn"
+"mapversion" "220"
+"script" "paths.c"
+"ambient_color" "40 40 52"
+{
+( -640 -448 -16 ) ( -640 -447 -16 ) ( -640 -448 -15 ) standard/tiles1 [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -640 -448 -16 ) ( -640 -448 -15 ) ( -639 -448 -16 ) standard/tiles1 [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -640 -448 -16 ) ( -639 -448 -16 ) ( -640 -447 -16 ) standard/tiles1 [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( 640 448 0 ) ( 640 449 0 ) ( 641 448 0 ) standard/tiles1 [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( 640 448 0 ) ( 641 448 0 ) ( 640 448 1 ) standard/tiles1 [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( 640 448 0 ) ( 640 448 1 ) ( 640 449 0 ) standard/tiles1 [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+}
+{
+( -640 -448 320 ) ( -640 -447 320 ) ( -640 -448 321 ) standard/wooddark [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -640 -448 320 ) ( -640 -448 321 ) ( -639 -448 320 ) standard/wooddark [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -640 -448 320 ) ( -639 -448 320 ) ( -640 -447 320 ) standard/wooddark [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( 640 448 336 ) ( 640 449 336 ) ( 641 448 336 ) standard/wooddark [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( 640 448 336 ) ( 641 448 336 ) ( 640 448 337 ) standard/wooddark [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( 640 448 336 ) ( 640 448 337 ) ( 640 449 336 ) standard/wooddark [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+}
+{
+( -656 -448 0 ) ( -656 -447 0 ) ( -656 -448 1 ) standard/stonewall1 [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -656 -448 0 ) ( -656 -448 1 ) ( -655 -448 0 ) standard/stonewall1 [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -656 -448 0 ) ( -655 -448 0 ) ( -656 -447 0 ) standard/stonewall1 [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( -640 448 320 ) ( -640 449 320 ) ( -639 448 320 ) standard/stonewall1 [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( -640 448 320 ) ( -639 448 320 ) ( -640 448 321 ) standard/stonewall1 [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -640 448 320 ) ( -640 448 321 ) ( -640 449 320 ) standard/stonewall1 [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+}
+{
+( 640 -448 0 ) ( 640 -447 0 ) ( 640 -448 1 ) standard/stonewall1 [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( 640 -448 0 ) ( 640 -448 1 ) ( 641 -448 0 ) standard/stonewall1 [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( 640 -448 0 ) ( 641 -448 0 ) ( 640 -447 0 ) standard/stonewall1 [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( 656 448 320 ) ( 656 449 320 ) ( 657 448 320 ) standard/stonewall1 [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( 656 448 320 ) ( 657 448 320 ) ( 656 448 321 ) standard/stonewall1 [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( 656 448 320 ) ( 656 448 321 ) ( 656 449 320 ) standard/stonewall1 [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+}
+{
+( -640 -464 0 ) ( -640 -463 0 ) ( -640 -464 1 ) standard/stonewall1 [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -640 -464 0 ) ( -640 -464 1 ) ( -639 -464 0 ) standard/stonewall1 [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -640 -464 0 ) ( -639 -464 0 ) ( -640 -463 0 ) standard/stonewall1 [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( 640 -448 320 ) ( 640 -447 320 ) ( 641 -448 320 ) standard/stonewall1 [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( 640 -448 320 ) ( 641 -448 320 ) ( 640 -448 321 ) standard/stonewall1 [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( 640 -448 320 ) ( 640 -448 321 ) ( 640 -447 320 ) standard/stonewall1 [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+}
+{
+( -640 448 0 ) ( -640 449 0 ) ( -640 448 1 ) standard/stonewall1 [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -640 448 0 ) ( -640 448 1 ) ( -639 448 0 ) standard/stonewall1 [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -640 448 0 ) ( -639 448 0 ) ( -640 449 0 ) standard/stonewall1 [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( 640 464 320 ) ( 640 465 320 ) ( 641 464 320 ) standard/stonewall1 [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( 640 464 320 ) ( 641 464 320 ) ( 640 464 321 ) standard/stonewall1 [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( 640 464 320 ) ( 640 464 321 ) ( 640 465 320 ) standard/stonewall1 [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+}
+{
+( -264 -174 0 ) ( -264 -173 0 ) ( -264 -174 1 ) standard/marblewhite [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -264 -174 0 ) ( -264 -174 1 ) ( -263 -174 0 ) standard/marblewhite [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -264 -174 0 ) ( -263 -174 0 ) ( -264 -173 0 ) standard/marblewhite [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( -216 -126 320 ) ( -216 -125 320 ) ( -215 -126 320 ) standard/marblewhite [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( -216 -126 320 ) ( -215 -126 320 ) ( -216 -126 321 ) standard/marblewhite [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -216 -126 320 ) ( -216 -126 321 ) ( -216 -125 320 ) standard/marblewhite [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+}
+{
+( -264 126 0 ) ( -264 127 0 ) ( -264 126 1 ) standard/marblewhite [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -264 126 0 ) ( -264 126 1 ) ( -263 126 0 ) standard/marblewhite [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -264 126 0 ) ( -263 126 0 ) ( -264 127 0 ) standard/marblewhite [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( -216 174 320 ) ( -216 175 320 ) ( -215 174 320 ) standard/marblewhite [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( -216 174 320 ) ( -215 174 320 ) ( -216 174 321 ) standard/marblewhite [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -216 174 320 ) ( -216 174 321 ) ( -216 175 320 ) standard/marblewhite [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+}
+{
+( 216 -174 0 ) ( 216 -173 0 ) ( 216 -174 1 ) standard/marblewhite [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( 216 -174 0 ) ( 216 -174 1 ) ( 217 -174 0 ) standard/marblewhite [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( 216 -174 0 ) ( 217 -174 0 ) ( 216 -173 0 ) standard/marblewhite [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( 264 -126 320 ) ( 264 -125 320 ) ( 265 -126 320 ) standard/marblewhite [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( 264 -126 320 ) ( 265 -126 320 ) ( 264 -126 321 ) standard/marblewhite [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( 264 -126 320 ) ( 264 -126 321 ) ( 264 -125 320 ) standard/marblewhite [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+}
+{
+( 216 126 0 ) ( 216 127 0 ) ( 216 126 1 ) standard/marblewhite [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( 216 126 0 ) ( 216 126 1 ) ( 217 126 0 ) standard/marblewhite [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( 216 126 0 ) ( 217 126 0 ) ( 216 127 0 ) standard/marblewhite [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( 264 174 320 ) ( 264 175 320 ) ( 265 174 320 ) standard/marblewhite [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( 264 174 320 ) ( 265 174 320 ) ( 264 174 321 ) standard/marblewhite [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( 264 174 320 ) ( 264 174 321 ) ( 264 175 320 ) standard/marblewhite [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+}
+{
+( -640 240 0 ) ( -640 241 0 ) ( -640 240 1 ) standard/marblewhite [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -640 240 0 ) ( -640 240 1 ) ( -639 240 0 ) standard/marblewhite [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -640 240 0 ) ( -639 240 0 ) ( -640 241 0 ) standard/marblewhite [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( -400 448 112 ) ( -400 449 112 ) ( -399 448 112 ) standard/marblewhite [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( -400 448 112 ) ( -399 448 112 ) ( -400 448 113 ) standard/marblewhite [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -400 448 112 ) ( -400 448 113 ) ( -400 449 112 ) standard/marblewhite [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+}
+{
+( 400 -448 0 ) ( 400 -447 0 ) ( 400 -448 1 ) standard/marblewhite [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( 400 -448 0 ) ( 400 -448 1 ) ( 401 -448 0 ) standard/marblewhite [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( 400 -448 0 ) ( 401 -448 0 ) ( 400 -447 0 ) standard/marblewhite [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( 640 -240 176 ) ( 640 -239 176 ) ( 641 -240 176 ) standard/marblewhite [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( 640 -240 176 ) ( 641 -240 176 ) ( 640 -240 177 ) standard/marblewhite [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( 640 -240 176 ) ( 640 -240 177 ) ( 640 -239 176 ) standard/marblewhite [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+}
+}
+// entity 1
+{
+"classname" "gs_position"
+"origin" "-560 -360 72"
+"angles" "0 38 0"
+"name" "start"
+}
+// entity 2
+{
+"classname" "gs_light"
+"origin" "-420 -280 250"
+"_color" "255 210 160"
+"range" "700"
+}
+// entity 3
+{
+"classname" "gs_light"
+"origin" "0 0 250"
+"_color" "255 230 200"
+"range" "700"
+}
+// entity 4
+{
+"classname" "gs_light"
+"origin" "420 280 250"
+"_color" "150 180 255"
+"range" "700"
+}
+// entity 5
+{
+"classname" "gs_light"
+"origin" "-420 280 250"
+"_color" "255 200 150"
+"range" "700"
+}
+// entity 6
+{
+"classname" "gs_light"
+"origin" "420 -280 250"
+"_color" "170 190 255"
+"range" "700"
+}
+// entity 7
+{
+"classname" "gs_path"
+"origin" "-360 -260 24"
+"point" "walk1"
+"next" "walk2"
+}
+// entity 8
+{
+"classname" "gs_path"
+"origin" "0 -250 24"
+"point" "walk2"
+"next" "walk3"
+}
+// entity 9
+{
+"classname" "gs_path"
+"origin" "120 0 24"
+"point" "walk3"
+"next" "walk4"
+}
+// entity 10
+{
+"classname" "gs_path"
+"origin" "360 60 24"
+"point" "walk4"
+"next" "walk5"
+}
+// entity 11
+{
+"classname" "gs_path"
+"origin" "330 270 24"
+"point" "walk5"
+"next" "walk6"
+}
+// entity 12
+{
+"classname" "gs_path"
+"origin" "0 260 24"
+"point" "walk6"
+"next" "walk7"
+}
+// entity 13
+{
+"classname" "gs_path"
+"origin" "-120 0 24"
+"point" "walk7"
+"next" "walk8"
+}
+// entity 14
+{
+"classname" "gs_path"
+"origin" "-360 -60 24"
+"point" "walk8"
+"next" "walk1"
+}
+// entity 15
+{
+"classname" "gs_path"
+"origin" "-470 190 108"
+"point" "fly1"
+"next" "fly2"
+}
+// entity 16
+{
+"classname" "gs_path"
+"origin" "-120 60 190"
+"point" "fly2"
+"next" "fly3"
+}
+// entity 17
+{
+"classname" "gs_path"
+"origin" "120 -60 190"
+"point" "fly3"
+"next" "fly4"
+}
+// entity 18
+{
+"classname" "gs_path"
+"origin" "470 -190 172"
+"point" "fly4"
+"next" "fly5"
+}
+// entity 19
+{
+"classname" "gs_path"
+"origin" "330 60 230"
+"point" "fly5"
+"next" "fly6"
+}
+// entity 20
+{
+"classname" "gs_path"
+"origin" "-60 200 230"
+"point" "fly6"
+"next" "fly1"
+}
+// entity 21
+{
+"classname" "gs_path"
+"origin" "-560 -360 72"
+"point" "tour1"
+"next" "tour2"
+}
+// entity 22
+{
+"classname" "gs_path"
+"origin" "-60 -330 110"
+"point" "tour2"
+"next" "tour3"
+}
+// entity 23
+{
+"classname" "gs_path"
+"origin" "540 -60 120"
+"point" "tour3"
+"next" "tour4"
+}
+// entity 24
+{
+"classname" "gs_path"
+"origin" "420 360 200"
+"point" "tour4"
+"next" "tour5"
+}
+// entity 25
+{
+"classname" "gs_path"
+"origin" "0 80 260"
+"point" "tour5"
+"next" "tour6"
+}
+// entity 26
+{
+"classname" "gs_path"
+"origin" "-540 120 180"
+"point" "tour6"
+"next" "tour1"
+}
+// entity 27
+{
+"classname" "model_barrel"
+"origin" "-360 -260 24"
+"action" "follow_path"
+"path" "walk1"
+"skill1" "10"
+"name" "barrel"
+}
+// entity 28
+{
+"classname" "gs_mover"
+"action" "follow_path"
+"path" "fly1"
+"skill1" "8"
+"name" "platform"
+{
+( -530 130 100 ) ( -530 131 100 ) ( -530 130 101 ) standard/box_strut [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -530 130 100 ) ( -530 130 101 ) ( -529 130 100 ) standard/box_strut [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -530 130 100 ) ( -529 130 100 ) ( -530 131 100 ) standard/box_strut [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( -410 250 108 ) ( -410 251 108 ) ( -409 250 108 ) standard/box_strut [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1 0 0 0
+( -410 250 108 ) ( -409 250 108 ) ( -410 250 109 ) standard/box_strut [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+( -410 250 108 ) ( -410 250 109 ) ( -410 251 108 ) standard/box_strut [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1 0 0 0
+}
+}

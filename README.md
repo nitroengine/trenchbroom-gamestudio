@@ -16,9 +16,11 @@ Still in testing. It was made on Linux and tested with Wine; version 0.1 has als
 
 **Sun, light and fog:** with nothing selected, the Entity page has the sun's color and direction, the ambient light and four fog colors, each with a color picker. Your script turns the fog on: `fog_color = 1; camera.fog_start = 300; camera.fog_end = 1500;`. Mark the sides around the level as **Sky** on the Face page and they show the sky from your script. `room/yard.map` is a yard at dusk with all of it.
 
-**Works:** blocks with their textures, static and dynamic lights, baked shadows, sounds, the camera start, sun color and direction, ambient light, fog colors, sky, starting the game with your own main script, the map compiler's own settings, BSP levels, models with actions and skills, doors and lifts made from blocks.
+**Paths:** each point of a path is a small object. Right-click, **Create Point Entity > Gs > path**, name the points `walk1`, `walk2`, `walk3` in `point`, and say in `next` where the line goes. TrenchBroom draws the lines, and paths can fork. On a model or moving part, fill in `path`. `room/paths.map` has three paths: a barrel, a flying platform and a camera ride.
 
-**Not yet:** paths, terrain, opening old `.wmp` levels.
+**Works:** blocks with their textures, static and dynamic lights, baked shadows, sounds, the camera start, sun color and direction, ambient light, fog colors, sky, starting the game with your own main script, the map compiler's own settings, BSP levels, models with actions and skills, doors and lifts made from blocks, paths.
+
+**Not yet:** terrain, opening old `.wmp` levels.
 
 Build the converter: `i686-w64-mingw32-g++ -std=c++17 -O2 -static -s source/tb2gs.cpp -o Setup.exe -lshell32 -lole32`
 

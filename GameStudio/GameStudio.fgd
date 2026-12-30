@@ -28,3 +28,20 @@
 	volume(integer) : "Volume" : 50
 	range(integer) : "How far it is heard (quants)" : 1000
 ]
+@PointClass color(255 90 220) size(-8 -8 -8, 8 8 8) = gs_path : "One point of a path. walk1, walk2 and walk3 are the points of the path walk"
+[
+	point(target_destination) : "Name of this point: the path's name and a number, like walk1"
+	next(target_source) : "The point a line goes to, like walk2"
+	next2(target_source) : "A second line, where the path forks"
+	next3(target_source) : "A third line"
+	next4(target_source) : "A fourth line"
+	skill1(string) : "Skill 1 of this point"
+	skill2(string) : "Skill 2 of this point"
+	skill3(string) : "Skill 3 of this point"
+	skill4(string) : "Skill 4 of this point"
+	skill5(string) : "Skill 5 of this point"
+	skill6(string) : "Skill 6 of this point"
+	bend(string) : "Bezier value of the lines from here"
+	weight(string) : "Weight of the lines from here"
+	line_skill(string) : "Skill of the lines from here"
+]
