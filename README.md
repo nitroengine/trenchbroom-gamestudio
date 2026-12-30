@@ -18,9 +18,11 @@ Still in testing. It was made on Linux and tested with Wine; version 0.1 has als
 
 **Paths:** each point of a path is a small object. Right-click, **Create Point Entity > Gs > path**, name the points `walk1`, `walk2`, `walk3` in `point`, and say in `next` where the line goes. TrenchBroom draws the lines, and paths can fork. On a model or moving part, fill in `path`. `room/paths.map` has three paths: a barrel, a flying platform and a camera ride.
 
-**Works:** blocks with their textures, static and dynamic lights, baked shadows, sounds, the camera start, sun color and direction, ambient light, fog colors, sky, starting the game with your own main script, the map compiler's own settings, BSP levels, models with actions and skills, doors and lifts made from blocks, paths.
+**Terrain:** put the `.hmp` file in the project folder like a model, and drag it into the level. TrenchBroom shows its hills and colors. Hills and blocks throw baked shadows on it. `room/hills.map` is a small valley with a ruin.
 
-**Not yet:** terrain, opening old `.wmp` levels.
+**Works:** blocks with their textures, static and dynamic lights, baked shadows, sounds, the camera start, sun color and direction, ambient light, fog colors, sky, starting the game with your own main script, the map compiler's own settings, BSP levels, models with actions and skills, doors and lifts made from blocks, paths, terrain.
+
+**Not yet:** opening old `.wmp` levels.
 
 Build the converter: `i686-w64-mingw32-g++ -std=c++17 -O2 -static -s source/tb2gs.cpp -o Setup.exe -lshell32 -lole32`
 
