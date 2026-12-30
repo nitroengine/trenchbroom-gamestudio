@@ -12,9 +12,11 @@ Still in testing. It was made on Linux and tested with Wine; version 0.1 has als
 
 **Models:** put your `.mdl` files in the project folder, run **Run > Compile Map > Update models and actions**, then **File > Reload Entity Definitions**. They're in the Entity Browser with their pictures: drag one into the level and choose its action, skills, flags and size. Actions and skill names are read from your scripts, with the same comments WED uses (`// skill1: Speed 5`).
 
-**Works:** blocks with their textures, static and dynamic lights, baked shadows, sounds, the camera start, sun direction, starting the game with your own main script, the map compiler's own settings, BSP levels, models with actions and skills.
+**Doors and lifts:** build the moving part from blocks, select them, right-click, **Create Brush Entity > Gs > mover**. Choose its action, and with `hinge` the side it turns around. `room/doors.map` has a door and a lift, with their actions in `room/doors.c`.
 
-**Not yet:** doors and lifts made from blocks, sun and fog colors, paths, terrain, opening old `.wmp` levels.
+**Works:** blocks with their textures, static and dynamic lights, baked shadows, sounds, the camera start, sun direction, starting the game with your own main script, the map compiler's own settings, BSP levels, models with actions and skills, doors and lifts made from blocks.
+
+**Not yet:** sun and fog colors, paths, terrain, opening old `.wmp` levels.
 
 Build the converter: `i686-w64-mingw32-g++ -std=c++17 -O2 -static -s source/tb2gs.cpp -o Setup.exe -lshell32 -lole32`
 
