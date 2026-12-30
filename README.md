@@ -8,9 +8,11 @@ Still in testing. It was made on Linux and tested with Wine; version 0.1 has als
 
 **Your main script:** with nothing selected, open the Entity page and fill in `script`, for example `main.c`. It's saved in the level. **Run > Compile Map > Build and run** builds the level and starts that script, and **Run > Launch Engine** starts it without building.
 
-**Works:** blocks with their textures, static and dynamic lights, baked shadows, sounds, the camera start, sun direction, starting the game with your own main script.
+**The map compiler's settings:** **Run > Compile Map > Build with settings...** opens the same Map Compiler window as WED. Your choices are kept in `map_compiler.txt` in the project folder, and the other builds use them too.
 
-**Not yet:** models with actions and skills, doors and lifts made from blocks, sun and fog colors, paths, terrain, opening old `.wmp` levels, BSP levels.
+**Works:** blocks with their textures, static and dynamic lights, baked shadows, sounds, the camera start, sun direction, starting the game with your own main script, the map compiler's own settings, BSP levels.
+
+**Not yet:** models with actions and skills, doors and lifts made from blocks, sun and fog colors, paths, terrain, opening old `.wmp` levels.
 
 Build the converter: `i686-w64-mingw32-g++ -std=c++17 -O2 -static -s source/tb2gs.cpp -o Setup.exe -lshell32 -lole32`
 
