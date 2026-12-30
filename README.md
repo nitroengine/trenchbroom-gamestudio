@@ -14,9 +14,11 @@ Still in testing. It was made on Linux and tested with Wine; version 0.1 has als
 
 **Doors and lifts:** build the moving part from blocks, select them, right-click, **Create Brush Entity > Gs > mover**. Choose its action, and with `hinge` the side it turns around. `room/doors.map` has a door and a lift, with their actions in `room/doors.c`.
 
-**Works:** blocks with their textures, static and dynamic lights, baked shadows, sounds, the camera start, sun direction, starting the game with your own main script, the map compiler's own settings, BSP levels, models with actions and skills, doors and lifts made from blocks.
+**Sun, light and fog:** with nothing selected, the Entity page has the sun's color and direction, the ambient light and four fog colors, each with a color picker. Your script turns the fog on: `fog_color = 1; camera.fog_start = 300; camera.fog_end = 1500;`. Mark the sides around the level as **Sky** on the Face page and they show the sky from your script. `room/yard.map` is a yard at dusk with all of it.
 
-**Not yet:** sun and fog colors, paths, terrain, opening old `.wmp` levels.
+**Works:** blocks with their textures, static and dynamic lights, baked shadows, sounds, the camera start, sun color and direction, ambient light, fog colors, sky, starting the game with your own main script, the map compiler's own settings, BSP levels, models with actions and skills, doors and lifts made from blocks.
+
+**Not yet:** paths, terrain, opening old `.wmp` levels.
 
 Build the converter: `i686-w64-mingw32-g++ -std=c++17 -O2 -static -s source/tb2gs.cpp -o Setup.exe -lshell32 -lole32`
 

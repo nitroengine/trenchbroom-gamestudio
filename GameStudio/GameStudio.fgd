@@ -2,8 +2,14 @@
 @SolidClass = worldspawn : "The level itself"
 [
 	script(string) : "Main script that starts the game, for example main.c"
+	sun_color(color255) : "Sun: its color. Empty = no baked sunlight. It shines in through sides marked Sky"
 	sun_pan(string) : "Sun: compass direction, degrees" : "0"
 	sun_tilt(string) : "Sun: height above the horizon, degrees" : "60"
+	ambient_color(color255) : "Light that is everywhere, also in the shadows. With a sun it's 64 64 64 when empty"
+	fog1(color255) : "Fog color 1. The script turns it on: fog_color = 1;"
+	fog2(color255) : "Fog color 2"
+	fog3(color255) : "Fog color 3"
+	fog4(color255) : "Fog color 4"
 ]
 @PointClass color(255 220 100) size(-8 -8 -8, 8 8 8) = gs_light : "Light"
 [
