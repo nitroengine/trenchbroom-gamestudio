@@ -4,9 +4,11 @@ Build levels in [TrenchBroom](https://github.com/TrenchBroom/TrenchBroom), press
 
 **[Download the zip](https://github.com/nitroengine/trenchbroom-gamestudio/releases/latest/download/TrenchBroom-GameStudio.zip)**, unpack it, and start `Setup.exe`. The full instructions are in `README.txt` inside.
 
-This is a first test version. It was made on Linux and tested with Wine, not yet on real Windows.
+Still in testing. It was made on Linux and tested with Wine; version 0.1 has also been used on Windows.
 
-**Works:** blocks with their textures, static and dynamic lights, baked shadows, sounds, the camera start, sun direction.
+**Your main script:** with nothing selected, open the Entity page and fill in `script`, for example `main.c`. It's saved in the level. **Run > Compile Map > Build and run** builds the level and starts that script, and **Run > Launch Engine** starts it without building.
+
+**Works:** blocks with their textures, static and dynamic lights, baked shadows, sounds, the camera start, sun direction, starting the game with your own main script.
 
 **Not yet:** models with actions and skills, doors and lifts made from blocks, sun and fog colors, paths, terrain, opening old `.wmp` levels, BSP levels.
 

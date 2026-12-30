@@ -3,6 +3,7 @@
 // entity 0
 {
 "classname" "worldspawn"
+"script" "room.c"
 "mapversion" "220"
 "sun_pan" "45"
 "sun_tilt" "50"

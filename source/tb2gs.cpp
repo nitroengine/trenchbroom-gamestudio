@@ -2,6 +2,8 @@
 //   tb2gs (or a double click)       -> sets TrenchBroom up for GameStudio, with the test room beside this program
 //   tb2gs level.map                 -> level.wmb beside it (runs GameStudio's own map compiler, wwmp2wmb.exe)
 //   tb2gs --textures some.wad dir   -> every texture of a GameStudio WAD as a PNG in dir, for TrenchBroom's texture list
+//   tb2gs --run level.map           -> the same, then starts the game: the level's main script, or without one just the level
+//   tb2gs --only-run --project dir --name room   -> starts the game without building, for TrenchBroom's Launch window
 // options: --gs "C:\Program Files\GStudio8" (where GameStudio is), --project dir (holds textures\; without it: the level's folder), --name room (what the .wmb is called; without it: like the .map), --keep (leave the in-between files)
 #include <windows.h>
 #include <shlobj.h>
@@ -21,8 +23,8 @@
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include "stb_image_write.h"
 using std::string; using std::vector;
-static int g_warn = 0;
-[[noreturn]] static void die(const string& s) { printf("ERROR: %s\n", s.c_str()); fflush(stdout); exit(1); }
+static int g_warn = 0; static bool g_box = false;      // started from a window that shows no text: say it in a box
+[[noreturn]] static void die(const string& s) { printf("ERROR: %s\n", s.c_str()); fflush(stdout); if (g_box) MessageBoxA(nullptr, s.c_str(), "TrenchBroom for GameStudio", MB_ICONWARNING | MB_SETFOREGROUND); exit(1); }
 static void warn(const string& s) { ++g_warn; printf("warning: %s\n", s.c_str()); }
 static bool there(const string& p) { return GetFileAttributesA(p.c_str()) != INVALID_FILE_ATTRIBUTES; }
 static string dirOf(const string& p) { size_t k = p.find_last_of("/\\"); return k == string::npos ? "." : p.substr(0, k); }
@@ -136,6 +138,25 @@ static int level(const string& map, string project, string name, bool keep) {
     printf("%s: %d blocks, %d textures, %d objects\n", name.c_str(), blocks, (int)T.t.size(), things); fflush(stdout); FILETIME t0{}, t1{}; auto stamp = [&](FILETIME& t) { WIN32_FILE_ATTRIBUTE_DATA a; if (GetFileAttributesExA(wmb.c_str(), GetFileExInfoStandard, &a)) t = a.ftLastWriteTime; }; stamp(t0); bool ok = compile(dir, name); stamp(t1); ok = ok && there(wmb) && CompareFileTime(&t0, &t1);
     if (!keep) { DeleteFileA(m.c_str()); DeleteFileA(w.c_str()); if (mine) DeleteFileA(pal.c_str()); } if (!ok) die("GameStudio's map compiler didn't make " + name + ".wmb"); printf("%s.wmb is ready%s\n", name.c_str(), g_warn ? (" (" + std::to_string(g_warn) + " warnings)").c_str() : ""); return 0;
 }
+// ---------------------------------------------------------------- starting the game, as WED's Run Level does
+static bool hasText(const string& file, const string& what) { vector<uint8_t> b = slurp(file); string t(b.begin(), b.end()), w = what; for (string* s : {&t, &w}) for (char& c : *s) c = (char)tolower((unsigned char)c); return t.find(w) != string::npos; }
+static string findUnder(const string& dir, const string& file, int deep) {      // the newest file of that name in a folder or the folders in it
+    string best; FILETIME bt{}; if (there(dir + "\\" + file)) { WIN32_FILE_ATTRIBUTE_DATA a; if (GetFileAttributesExA((dir + "\\" + file).c_str(), GetFileExInfoStandard, &a)) { best = dir + "\\" + file; bt = a.ftLastWriteTime; } }
+    if (deep) { WIN32_FIND_DATAA fd; HANDLE h = FindFirstFileA((dir + "\\*").c_str(), &fd); if (h != INVALID_HANDLE_VALUE) { do { if (!(fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) || fd.cFileName[0] == '.' || !_stricmp(fd.cFileName, "autosave")) continue; string s = findUnder(dir + "\\" + fd.cFileName, file, deep - 1); WIN32_FILE_ATTRIBUTE_DATA a; if (!s.empty() && GetFileAttributesExA(s.c_str(), GetFileExInfoStandard, &a) && (best.empty() || CompareFileTime(&a.ftLastWriteTime, &bt) > 0)) { best = s; bt = a.ftLastWriteTime; } } while (FindNextFileA(h, &fd)); FindClose(h); } }
+    return best; }
+static int run(string map, string project, string name) {      // without a map: the saved or the built one, whichever is newer
+    if (!project.empty()) { char f[MAX_PATH]; GetFullPathNameA(project.c_str(), MAX_PATH, f, nullptr); project = f; }
+    if (map.empty()) { if (project.empty() || name.empty()) die("which level? Give a .map file, or --project and --name"); FILETIME bt{}; for (const string& f : {name + ".map", name + "-build.map"}) { string s = findUnder(project, f, 4); WIN32_FILE_ATTRIBUTE_DATA d; if (!s.empty() && GetFileAttributesExA(s.c_str(), GetFileExInfoStandard, &d) && (map.empty() || CompareFileTime(&d.ftLastWriteTime, &bt) > 0)) { map = s; bt = d.ftLastWriteTime; } } if (map.empty()) die(name + ".map isn't in " + project + ". Save the level in your project folder first."); }
+    char full[MAX_PATH]; GetFullPathNameA(map.c_str(), MAX_PATH, full, nullptr); map = full; string dir = dirOf(map); if (project.empty()) project = dir; if (name.empty()) name = baseOf(map); vector<Ent> E = readMap(map); string script = E.empty() ? "" : E[0].get("script"), wmb = name + ".wmb", start, in = dir;
+    while (!script.empty() && isspace((unsigned char)script.back())) script.pop_back(); while (!script.empty() && isspace((unsigned char)script[0])) script.erase(0, 1);
+    if (!there(dir + "\\" + wmb)) die("there is no " + wmb + " yet. Compile the level first.");
+    if (script.empty()) { start = wmb; printf("No main script is set for this level, so GameStudio only shows the level.\nTo set one: click an empty spot so nothing is selected, and fill in \"script\" on the Entity page.\n"); }
+    else { string p; for (string s : {script, script + ".c"}) for (const string& d : {string(), dir + "\\", project + "\\"}) { if (d.empty() && (s.size() < 2 || (s[1] != ':' && s[0] != '\\' && s[0] != '/'))) continue; if (p.empty() && there(d + s) && !(GetFileAttributesA((d + s).c_str()) & FILE_ATTRIBUTE_DIRECTORY)) p = d + s; }
+        if (p.empty()) die("the main script " + script + " isn't in " + project + (_stricmp(project.c_str(), dir.c_str()) ? " or " + dir : "")); GetFullPathNameA(p.c_str(), MAX_PATH, full, nullptr); p = full; in = dirOf(p); start = p.substr(in.size() + 1); printf("Main script: %s\n", start.c_str());
+        if (!hasText(p, wmb)) printf("note: %s doesn't say %s. The script decides which level is loaded, for example with level_load(\"%s\");\n", start.c_str(), wmb.c_str(), wmb.c_str()); }
+    string cmd = "\"" + g_gs + "\\acknex.exe\" " + (start.find(' ') == string::npos ? start : "\"" + start + "\""); vector<char> c(cmd.begin(), cmd.end()); c.push_back(0); STARTUPINFOA si{}; si.cb = sizeof si; PROCESS_INFORMATION pi{};
+    if (!CreateProcessA(nullptr, c.data(), nullptr, nullptr, FALSE, DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP, nullptr, in.c_str(), &si, &pi)) die("can't start " + g_gs + "\\acknex.exe"); CloseHandle(pi.hThread); CloseHandle(pi.hProcess); printf("The game is starting.\n"); return 0;
+}
 // ---------------------------------------------------------------- the setup: a double click
 static string utf8(const string& a) { wchar_t w[2048]; char u[4096]; MultiByteToWideChar(CP_ACP, 0, a.c_str(), -1, w, 2048); WideCharToMultiByte(CP_UTF8, 0, w, -1, u, 4096, nullptr, nullptr); return u; }
 static string slashes(string s) { std::replace(s.begin(), s.end(), '\\', '/'); return s; }
@@ -152,7 +173,11 @@ static int setup(const string& me) {
     char ad[MAX_PATH]; if (SHGetFolderPathA(nullptr, CSIDL_APPDATA, nullptr, 0, ad) != S_OK) die("Windows doesn't say where its AppData folder is"); string tb = string(ad) + "\\TrenchBroom", to = tb + "\\games\\GameStudio"; SHCreateDirectoryExA(nullptr, to.c_str(), nullptr);
     for (const char* f : {"GameConfig.cfg", "GameStudio.fgd", "Icon.png"}) if (!CopyFileA((from + "\\" + f).c_str(), (to + "\\" + f).c_str(), FALSE)) die("can't write into " + to + ". Is TrenchBroom open? Close it and try again.");
     char exe[MAX_PATH]; GetModuleFileNameA(nullptr, exe, MAX_PATH); if (!CopyFileA(exe, (to + "\\tb2gs.exe").c_str(), FALSE)) die("can't write into " + to); { std::ofstream o(to + "\\gamestudio.txt"); o << g_gs << "\n"; }
-    { vector<uint8_t> b = slurp(from + "\\CompilationProfiles.cfg"); string t(b.begin(), b.end()), k = "\"tool\": \"tb2gs.exe\""; size_t at = t.find(k); if (at == string::npos) die("GameStudio\\CompilationProfiles.cfg is damaged"); t.replace(at, k.size(), "\"tool\": \"" + utf8(slashes(to)) + "/tb2gs.exe\""); std::ofstream o(to + "\\CompilationProfiles.cfg", std::ios::binary); o << t; if (!o) die("can't write into " + to); }
+    { vector<uint8_t> b = slurp(from + "\\CompilationProfiles.cfg"); string t(b.begin(), b.end()), k = "\"tool\": \"tb2gs.exe\""; size_t at = t.find(k); if (at == string::npos) die("GameStudio\\CompilationProfiles.cfg is damaged"); string mine = "\"tool\": \"" + utf8(slashes(to)) + "/tb2gs.exe\""; for (; at != string::npos; at = t.find(k, at + mine.size())) t.replace(at, k.size(), mine);
+      string cp = to + "\\CompilationProfiles.cfg"; if (there(cp)) { vector<uint8_t> o = slurp(cp); if (string(o.begin(), o.end()) != t && CopyFileA(cp.c_str(), (cp + ".old").c_str(), FALSE)) printf("Your earlier compile settings are kept in CompilationProfiles.cfg.old\n"); }
+      std::ofstream o(cp, std::ios::binary); o << t; if (!o) die("can't write into " + to); }
+    { string ep = to + "\\GameEngineProfiles.cfg", one = "{ \"name\": \"GameStudio: this level's main script\", \"path\": \"" + utf8(slashes(to)) + "/tb2gs.exe\", \"parameters\": \"--only-run --project \\\"${GAME_DIR_PATH}\\\" --name \\\"${MAP_BASE_NAME}\\\"\" }", t = "{\n    \"version\": 1,\n    \"profiles\": [ ]\n}\n";      // the ones you made yourself stay
+      if (there(ep)) { vector<uint8_t> b = slurp(ep); t.assign(b.begin(), b.end()); } size_t at = t.find("\"profiles\""); if (at != string::npos) at = t.find('[', at); if (at == string::npos) warn("couldn't read " + ep + ", so the Launch window isn't set up"); else if (t.find("--only-run") == string::npos) { size_t q = t.find_first_not_of(" \t\r\n", at + 1); t.insert(at + 1, "\n        " + one + (q != string::npos && t[q] != ']' ? "," : "\n   ")); std::ofstream o(ep, std::ios::binary); o << t; if (!o) die("can't write into " + to); } }
     printf("TrenchBroom: set up in %s\n", to.c_str()); WIN32_FIND_DATAA fd; HANDLE h = FindFirstFileA((g_gs + "\\wads\\*.wad").c_str(), &fd); int wads = 0;
     if (h != INVALID_HANDLE_VALUE) { do { ++wads; texturesOut(g_gs + "\\wads\\" + fd.cFileName, room + "\\textures\\" + baseOf(fd.cFileName)); } while (FindNextFileA(h, &fd)); FindClose(h); } if (!wads) warn("no .wad files in " + g_gs + "\\wads, so the test room has no textures");
     string pref = tb + "\\Preferences.json"; if (!there(pref)) { std::ofstream o(pref, std::ios::binary); o << "{\n    \"Games/GameStudio/Path\": \"" << utf8(slashes(room)) << "\"\n}\n"; printf("The test room is chosen as the project folder.\n"); }
@@ -162,8 +187,8 @@ static int setup(const string& me) {
 }
 static void hold() { DWORD l[2]; if (GetConsoleProcessList(l, 2) <= 1) { printf("\nPress Enter to close this window.\n"); fflush(stdout); getchar(); } }      // started by a double click
 int main(int c, char** v) {
-    string map, project, name; bool keep = false; vector<string> a(v + 1, v + c);
-    for (size_t i = 0; i < a.size(); ++i) { if (a[i] == "--textures" && i + 2 < a.size()) return texturesOut(a[i + 1], a[i + 2]); else if (a[i] == "--gs" && i + 1 < a.size()) g_gs = a[++i]; else if (a[i] == "--project" && i + 1 < a.size()) project = a[++i]; else if (a[i] == "--name" && i + 1 < a.size()) name = a[++i]; else if (a[i] == "--keep") keep = true; else map = a[i]; }
-    char mp[MAX_PATH]; GetModuleFileNameA(nullptr, mp, MAX_PATH); string me = dirOf(mp); if (map.empty()) { atexit(hold); return setup(me); } findGs(me);
-    if (g_gs.empty() || !there(g_gs + "\\wwmp2wmb.exe")) die("GameStudio wasn't found. Write its folder into gamestudio.txt beside tb2gs.exe"); return level(map, project, name, keep);
+    string map, project, name; bool keep = false, go = false, only = false; vector<string> a(v + 1, v + c);
+    for (size_t i = 0; i < a.size(); ++i) { if (a[i] == "--textures" && i + 2 < a.size()) return texturesOut(a[i + 1], a[i + 2]); else if (a[i] == "--gs" && i + 1 < a.size()) g_gs = a[++i]; else if (a[i] == "--project" && i + 1 < a.size()) project = a[++i]; else if (a[i] == "--name" && i + 1 < a.size()) name = a[++i]; else if (a[i] == "--keep") keep = true; else if (a[i] == "--run") go = true; else if (a[i] == "--only-run") go = only = g_box = true; else map = a[i]; }
+    char mp[MAX_PATH]; GetModuleFileNameA(nullptr, mp, MAX_PATH); string me = dirOf(mp); if (map.empty() && !only) { atexit(hold); return setup(me); } findGs(me);
+    if (g_gs.empty() || !there(g_gs + "\\wwmp2wmb.exe")) die("GameStudio wasn't found. Write its folder into gamestudio.txt beside tb2gs.exe"); if (!only) { int r = level(map, project, name, keep); if (r || !go) return r; fflush(stdout); } return run(map, project, name);
 }

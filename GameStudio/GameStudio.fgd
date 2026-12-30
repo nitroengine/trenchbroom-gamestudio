@@ -1,6 +1,7 @@
 // GameStudio.fgd - what can be placed in a GameStudio level
 @SolidClass = worldspawn : "The level itself"
 [
+	script(string) : "Main script that starts the game, for example main.c"
 	sun_pan(string) : "Sun: compass direction, degrees" : "0"
 	sun_tilt(string) : "Sun: height above the horizon, degrees" : "60"
 ]
